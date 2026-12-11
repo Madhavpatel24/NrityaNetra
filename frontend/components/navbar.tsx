@@ -4,8 +4,9 @@ import React, { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
-import { Menu, Moon, Sun, X } from "lucide-react"
+import { Gamepad2, Menu, Moon, Sun, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { GAME_URL } from "@/lib/game"
 
 const links = [
   { href: "/", label: "Home" },
@@ -83,6 +84,12 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          <a
+            href={GAME_URL}
+            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition hover:bg-accent/90 md:inline-flex"
+          >
+            <Gamepad2 className="h-4 w-4" aria-hidden /> Gamified mode
+          </a>
           <Link
             href="/about"
             className="hidden rounded-full border border-border bg-background/60 px-4 py-2 text-sm font-medium transition hover:border-accent/50 hover:text-accent md:inline-flex"
@@ -122,6 +129,14 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+          <li>
+            <a
+              href={GAME_URL}
+              className="flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-accent-foreground"
+            >
+              <Gamepad2 className="h-4 w-4" aria-hidden /> Enter gamified mode
+            </a>
+          </li>
         </ul>
       </div>
     </header>

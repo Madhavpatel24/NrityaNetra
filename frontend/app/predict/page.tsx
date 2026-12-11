@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { AlertCircle, Camera, Check, ChevronDown, Loader2, Sparkles, Square, Upload } from "lucide-react"
+import { AlertCircle, Camera, Check, ChevronDown, Gamepad2, Loader2, Sparkles, Square, Upload } from "lucide-react"
+import { GAME_URL } from "@/lib/game"
 import { cn } from "@/lib/utils"
 import { MudraGuide } from "@/components/mudra/guide"
 import { TierBadge } from "@/components/mudra/tier-badge"
@@ -455,6 +456,21 @@ export default function MudraPredictPage() {
             </div>
           </div>
           <p className="text-sm text-muted-foreground md:max-w-xs md:text-right">{modeNote}</p>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 rounded-3xl border border-accent/40 bg-accent/10 p-5 md:flex-row md:items-center md:justify-between md:p-6">
+          <div>
+            <p className="font-serif text-xl text-foreground">Learn the mudras through play</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Guided lessons, seven games and one-hand or two-hand practice, scored from your camera.
+            </p>
+          </div>
+          <a
+            href={GAME_URL}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition hover:bg-accent/90"
+          >
+            <Gamepad2 className="h-4 w-4" aria-hidden /> Enter gamified mode
+          </a>
         </div>
 
         <div id="studio" className="mt-6 grid scroll-mt-24 gap-6 lg:grid-cols-2">

@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Gamepad2 } from "lucide-react"
+import { GAME_URL } from "@/lib/game"
 import { Reveal } from "@/components/reveal"
 import { Navbar } from "@/components/navbar"
 
@@ -71,6 +72,12 @@ export default function HomeClient() {
             >
               Try a mudra <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
+            <a
+              href={GAME_URL}
+              className="inline-flex items-center gap-2 rounded-full border border-accent/60 px-7 py-3.5 text-sm font-medium text-accent transition hover:bg-accent/10"
+            >
+              <Gamepad2 className="h-4 w-4" aria-hidden /> Enter gamified mode
+            </a>
             <Link
               href="#atlas"
               className="text-sm font-medium text-foreground underline decoration-border underline-offset-8 transition hover:decoration-accent"
@@ -247,6 +254,13 @@ export default function HomeClient() {
           >
             Open the AI studio <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
+          <p className="mt-8 text-sm text-muted-foreground">Prefer to learn through play?</p>
+          <a
+            href={GAME_URL}
+            className="mt-3 inline-flex items-center gap-2 rounded-full border border-accent/60 px-8 py-3.5 text-sm font-medium text-accent transition hover:bg-accent/10"
+          >
+            <Gamepad2 className="h-4 w-4" aria-hidden /> Enter gamified mode
+          </a>
         </Reveal>
       </section>
     </main>
