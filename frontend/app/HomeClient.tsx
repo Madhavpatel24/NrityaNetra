@@ -192,12 +192,12 @@ export default function HomeClient() {
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {STRIP.map((m, i) => (
                 <li key={m.name} className={i % 2 === 1 ? "sm:translate-y-6" : ""}>
-                  <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-[#0a0807]">
+                  <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={`/images/mudra-guide/${m.img}.jpg`}
-                      alt={`The ${m.name} mudra`}
-                      className="h-full w-full object-cover"
+                      src={`/images/mudra-illustrations/${m.img}.jpg`}
+                      alt={`Illustration of the ${m.name} mudra`}
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <p className="mt-3 font-serif text-lg text-foreground">{m.name}</p>
