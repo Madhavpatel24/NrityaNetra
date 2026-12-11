@@ -13,7 +13,6 @@ const links = [
   { href: "/history", label: "History" },
   { href: "/predict", label: "AI studio" },
   { href: "/explore", label: "Explore" },
-  { href: "/learn", label: "Learn" },
 ]
 
 function Logo() {

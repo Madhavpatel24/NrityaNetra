@@ -29,12 +29,6 @@ const INDEX = [
   },
   {
     n: "02",
-    title: "Learn",
-    text: "Start with the hand. A gentle introduction to mudras, their names and what they stand for.",
-    href: "/learn",
-  },
-  {
-    n: "03",
     title: "Practise with AI",
     text: "Show a mudra to your camera and see whether it is recognised, with an honest note on how sure we are.",
     href: "/predict",

@@ -16,7 +16,25 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "experimental", label: "Experimental" },
 ]
 
+function Illustration({ mudra, className }: { mudra: GuideMudra; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={mudra.illustration}
+      alt={`Illustration of the ${mudra.name} mudra (${mudra.gloss})`}
+      className={cn("h-full w-full object-contain", className)}
+    />
+  )
+}
+
 function Photo({ mudra, className }: { mudra: GuideMudra; className?: string }) {
+  if (!mudra.image) {
+    return (
+      <div className="h-full w-full bg-white">
+        <Illustration mudra={mudra} className={className} />
+      </div>
+    )
+  }
   if (mudra.image) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -104,8 +122,13 @@ export function MudraGuide({ onTry }: { onTry?: () => void }) {
                 onClick={() => setSelected(m)}
                 className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-left transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_18px_40px_-24px_rgba(74,44,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#0a0807]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0a0807]">
                   <Photo mudra={m} className="transition duration-500 group-hover:scale-[1.03]" />
+                  {m.image && (
+                    <div className="absolute bottom-2 left-2 h-20 w-20 overflow-hidden rounded-xl border border-border bg-white shadow-md md:h-24 md:w-24">
+                      <Illustration mudra={m} />
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col gap-1 p-4 md:p-5">
                   <h3 className="font-serif text-xl text-foreground">{m.name}</h3>
@@ -124,8 +147,20 @@ export function MudraGuide({ onTry }: { onTry?: () => void }) {
         <DialogContent className="max-w-3xl gap-0 overflow-hidden rounded-3xl border-border bg-card p-0">
           {selected && (
             <div className="grid md:grid-cols-2">
-              <div className="aspect-[4/5] w-full bg-[#0a0807] md:aspect-auto md:min-h-[420px]">
-                <Photo mudra={selected} />
+              <div className="flex flex-col">
+                <div className="aspect-[4/5] w-full bg-[#0a0807] md:aspect-auto md:min-h-[360px] md:flex-1">
+                  <Photo mudra={selected} />
+                </div>
+                {selected.image && (
+                  <div className="flex items-center gap-4 border-t border-border bg-white p-3">
+                    <div className="h-24 w-24 shrink-0">
+                      <Illustration mudra={selected} />
+                    </div>
+                    <p className="text-xs leading-snug text-neutral-600">
+                      Illustration of the hand shape for this mudra.
+                    </p>
+                  </div>
+                )}
               </div>
               <div className="flex flex-col justify-center gap-5 p-7 md:p-10">
                 <div>
